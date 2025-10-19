@@ -1,0 +1,363 @@
+#frame_print {
+      width: 570px;
+      min-height: 800px;
+      font-family: "Times New Roman", serif;
+      font-weight: 600;
+      background-color: white;
+      padding: 10px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 auto; 
+    }
+
+#frame_print input {
+  text-align: center;
+  font-size: 12px;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #000;
+  padding: 1px 3px;
+  margin: 0 2px;
+}
+
+.block_hl {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.header_label {
+  font-size: 9px;
+  line-height: 1.2;
+  margin: 0;
+  width: 40%; 
+  text-align: center;
+}
+
+.level1 {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.home_org {
+  flex: 3;
+  display: flex;
+  align-items: flex-end;
+}
+
+.home_org p {
+  margin: 0 5px 0 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.home_org input {
+  flex: 1;
+  min-width: 0;
+}
+
+.codes {
+  flex: 2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  border: 1px solid black;
+  font-size: 12px;
+}
+
+.cell1, .cell2, .cell3, .cell4, .cell5, .cell6 {
+  padding: 1px;
+  border: 1px solid black;
+}
+
+.cell1, .cell3, .cell5 {
+  text-align: right;
+}
+
+.cell2, .cell4, .cell6 {
+  text-align: center;
+}
+
+.title_num {
+  width: 100%;
+  text-align: center;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.title_num input {
+  font-size: 14px;
+  max-width: 100px;
+}
+
+.issue_with, .issue_for, .issue_with2 {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.issue_with p, .issue_for p, .issue_with2 p {
+  margin: 0 5px 0 0;
+  white-space: nowrap;
+}
+
+.data_issue {
+  display: flex;
+  align-items: center;
+}
+
+.consumer_org, .payer_org, .get_from, .material_doc {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.consumer_org input, 
+.payer_org input, 
+.get_from input, 
+.material_doc input {
+  width: 100%;
+}
+
+.consumer_org p, 
+.payer_org p, 
+.get_from p, 
+.material_doc p {
+  margin: 1px 0 0;
+  font-size: 10px;
+  text-align: center;
+  color: black;
+}
+
+.individuals_person {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.position {
+  margin: 0 0 3px 0;
+}
+
+.position_inputs_block {
+  display: flex;
+  width: 100%;
+}
+
+.position_input, .fio_input {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-left: 5px;
+}
+
+.position_input:first-child {
+  margin-left: 0;
+}
+
+.position_input input, 
+.fio_input input {
+  width: 100%;
+}
+
+.position_input p, 
+.fio_input p {
+  margin: 1px 0 0;
+  font-size: 10px;
+  text-align: center;
+  color: black;
+}
+
+.passport {
+  display: flex;
+  width: 100%;
+  margin-bottom: 5px;
+  align-items: center;
+}
+
+.passport p {
+  margin: 0 5px 0 0;
+  white-space: nowrap;
+}
+
+.passport .data {
+  display: flex;
+  flex: 1;
+}
+
+.passport .serial, 
+.passport .number {
+  display: flex;
+  align-items: center;
+  margin-right: 5px;
+}
+
+.passport .serial p, 
+.passport .number p {
+  margin: 0 3px 0 0;
+}
+
+.issue_organ {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.issue_organ p {
+  margin: 0 0 3px 0;
+}
+
+.issue_organ input {
+  width: 100%;
+}
+
+#frame_print_table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+#frame_print_table th, 
+#frame_print_table td {
+  border: 1px solid black;
+  padding: 3px;
+  text-align: center;
+}
+
+body {
+padding-top: 120px; 
+}
+
+.top-navbar {
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    color: white;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.logo-content {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo i {
+    margin-right: 10px;
+    font-size: 1.3rem;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    min-width: 180px;
+}
+
+.action-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.back-button {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+}
+
+.print-button {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+  #frame_print_table input[type="text"] {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 5px;
+  }
+
+  .signature-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px; 
+}
+
+.sig-item {
+  flex: 1; 
+}
+.sig-item input {
+  width: 100%;
+}
+
+.logo-content span {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.under {
+  border-bottom: 1px solid #000;
+  height: 24px;
+}
+.small {
+  font-size: 10px;
+}
+.center {
+  text-align: center;
+}
+
+.logo-content span {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+
+@media print {
+    .print-button, .back-button, .top-navbar, .logo, .nav-buttons {
+        display: none !important;
+    }
+}
+
+
+
+
+
+
+
+

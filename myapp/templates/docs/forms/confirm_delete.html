@@ -1,0 +1,23 @@
+{% extends 'docs/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-card">
+        <h2 class="confirmation-title">{{ title }}</h2>
+        <p class="confirmation-message">Вы уверены, что хотите удалить {{ textname }} с идентификатором №<strong>{{ object.pk }}</strong>?</p>
+        
+        <form method="post" class="confirmation-form">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn-delete">Удалить</button>
+                <a href="{% url back_url %}" class="btn-cancel">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/delete.css' %}">
+{% endblock %}

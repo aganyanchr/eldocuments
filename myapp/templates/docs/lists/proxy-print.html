@@ -1,0 +1,172 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="stylesheet" href="{% static 'styles/print-style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+    .logo-content span {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-navbar">
+    <div class="logo">
+        <div class="logo-content">
+            <i class="fas fa-file-contract"></i>
+            <span>Система электронных документов</span>
+        </div>
+        <div class="nav-buttons">
+            <a href="{% url 'proxy_list' %}" class="action-button back-button">
+                <i class="fas fa-arrow-left"></i> Назад к документам
+            </a>
+            <button onclick="window.print()" class="action-button print-button">
+                <i class="fas fa-print"></i> Печать доверенности
+            </button>
+        </div>
+    </div>
+</div>
+
+
+  <div id="frame_print" src="" frameborder="0">
+    <div class="block_hl">
+      <p class="header_label">
+        Типовая межотраслевая форма № M-2a<br />Утверждена постановлением
+        Госкомстата России<br />от 30.10.97 №71а
+      </p>
+    </div>
+    <!--Ленточная часть-->
+    <div class="level1">
+      <div class="home_org">
+        <p>Организация</p>
+        <input id="home_org" type="text" value="{{ proxy.organization}}" />
+      </div>
+      <div class="codes">
+        <div class="grid">
+          <div class="cell1">Форма</div>
+          <div class="cell2">Коды</div>
+          <div class="cell3">по ОКУД</div>
+          <div class="cell4">0315002</div>
+          <div class="cell5">по ОКПО</div>
+          <div id="codes_cell6" class="cell6"></div>
+        </div>
+      </div>
+    </div>
+    <div class="title_num">
+      Доверенность № 
+    <input id="num_dover" type="text" value="{{ proxy.pk }}" style="font-size: 16px; font-weight: bold;" />
+    </div>
+   
+    <div class="issue_with">
+      <p>Дата выдачи</p>
+      <div class="data_issue">
+          <input id="issue_with_date" type="text" value="{{ proxy.date_from|date:"d.m.Y" }}" />
+      </div>
+    </div>
+    
+    <div class="issue_for">
+      <p>Доверенность действительна по</p>
+      <div class="data_issue">
+        <input id="issue_for_date" type="text" value="{{ proxy.date_to|date:"d.m.Y" }}" />
+      </div>
+    </div>
+
+    <div class="consumer_org">
+      <input id="consumer_org" type="text" value="{{ proxy.consumer }}" />
+      <p>(наименование потребителя и его адрес)</p>
+    </div>
+
+    <div class="payer_org">
+      <input id="payer_org" type="text" value="{{ proxy.payer }}"/>
+      <p>(наименование плательщика и его адрес)</p>
+    </div>
+
+    <div class="individuals_person">
+      <p class="position">Доверенность выдана</p>
+      <div class="position_inputs_block">
+        <div class="position_input">
+          <input id="dol" type="text" value="{{ individual.job }}"/>
+          <p>(должность)</p>
+        </div>
+        <div class="fio_input">
+          <input id="fio" type="text" value="{{ proxy.individual }}" />
+          <p>(фамилия, имя, отчество)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="passport">
+      <p>Паспорт:</p>
+      <div class="data">
+        <div class="serial">
+          <p>серия</p>
+          <input id="serial_passport" type="text" value="{{ individual.passport_series }}"/>
+        </div>
+        <div class="number">
+          <p>№</p>
+          <input id="num_passport" type="text" value="{{ individual.passport_number }}" />
+        </div>
+      </div>
+    </div>
+
+    <div class="issue_organ">
+      <p>Кем выдан</p>
+      <input id="issued" type="text" value="{{ individual.issued_by }}" />
+    </div>
+
+    <div class="issue_with2">
+      <p>Дата выдачи</p>
+      <div class="data_issue">
+        "<input id="issue_with_date2" type="text" value="{{ proxy.date_to|date:"d.m.Y" }}" />" г.
+      </div>
+    </div>
+
+    <div class="get_from">
+      <p>На получение от</p>
+      <div class="input_block">
+        <input id="get_from_org" type="text" value="{{ proxy.supplier }}"/>
+        <p>(наименование поставщика)</p>
+      </div>
+    </div>
+
+    <div class="material_doc">
+      <p>Материальных ценностей по</p>
+      <div class="input_block">
+        <input id="num_doc" type="text" value="{{ proxy.materials }}" />
+        <p>(номер и дата докумета)</p>
+      </div>
+    </div>
+
+<table id="frame_print_table">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Материальные ценности</th>
+      <th>Количество, шт.</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in proxy.items.all %}
+    <tr>
+      <td><input type="text" value="{{ forloop.counter }}" ></td>
+      <td><input type="text" value="{{ item.product}}" ></td>
+      <td><input type="text" value="{{ item.quantity }}" ></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<style>
+  #frame_print_table input[type="text"] {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 5px;
+  }
+</style>
+  </div>
+</body>
+</html>

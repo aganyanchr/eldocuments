@@ -1,0 +1,83 @@
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.btn-add, .btn-remove, .btn-submit, .btn-cancel {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-add {
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+
+.btn-add:hover {
+    background: linear-gradient(135deg, #008b7a, #7dab2f);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 176, 155, 0.2);
+}
+
+.btn-remove {
+    background: linear-gradient(135deg, #ff5e62, #ff9966);
+}
+
+.btn-remove:hover {
+    background: linear-gradient(135deg, #e04e52, #e0854d);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 94, 98, 0.2);
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #0d7a6f, #2ed672);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(17, 153, 142, 0.2);
+}
+
+.btn-cancel {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.btn-cancel:hover {
+    background: linear-gradient(135deg, #e03a5e, #e04226);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 65, 108, 0.2);
+}
+
+
+.btn-add:active, .btn-remove:active, 
+.btn-submit:active, .btn-cancel:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.btn-add i, .btn-remove i,
+.btn-submit i, .btn-cancel i {
+    font-size: 16px;
+    margin-right: 8px;
+}
+
+
+.item-form {
+    transition: all 0.3s ease;
+    border-left: 4px solid #38ef7d;
+}
+
+.item-form:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+

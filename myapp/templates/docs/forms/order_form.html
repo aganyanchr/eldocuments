@@ -1,0 +1,103 @@
+
+{% extends 'docs/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container animateanimated animatefadeIn">
+    <link rel="stylesheet" href="{% static 'styles/proxy_form.css' %}">
+
+    <h2 class="mb-4">{{ title }}</h2>
+
+    
+
+    {% block extra_js %}
+    <script src="{% static 'js/app.js' %}"></script>
+    {% endblock %}
+
+    
+
+    <form method="post" class="bg-white p-4 rounded shadow-lg">
+        {% csrf_token %}
+        <div class="card mb-4 border-0 shadow-sm">
+            <div class="card-header bg-gradient-primary text-white">
+                <h5 class="mb-0">Основные данные</h5>
+            </div>
+            <div class="card-body">
+                {{ form.as_p }}
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-submit">
+                <i class="fas fa-save me-2"></i>Сохранить
+            </button>
+            <a href="{% url 'order_list' %}" class="btn btn-cancel">
+                <i class="fas fa-times me-2"></i>Отмена
+            </a>
+        </div>
+    </form>
+</div>
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    if (form) {
+        form.style.opacity = '0';
+        form.style.transform = 'translateY(20px)';
+        form.style.transition = 'all 0.5s ease';
+        
+        setTimeout(() => {
+            form.style.opacity = '1';
+            form.style.transform = 'translateY(0)';
+        }, 100);
+    }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    form.style.opacity = '0';
+    form.style.transform = 'translateY(20px)';
+    form.style.transition = 'all 0.5s ease';
+
+    setTimeout(() => {
+        form.style.opacity = '1';
+        form.style.transform = 'translateY(0)';
+    }, 100);
+
+    document.getElementById('add-item').addEventListener('click', function() {
+        const container = document.getElementById('items-container');
+        const totalForms = document.getElementById('id_items-TOTAL_FORMS');
+        const formCount = parseInt(totalForms.value);
+        const lastForm = document.querySelector('.item-form:last-of-type');
+        const newForm = lastForm.cloneNode(true);
+
+        const newFormId = formCount;
+        newForm.id = form-${newFormId};
+
+        newForm.querySelectorAll('input, select, label').forEach(function(el) {
+            if (el.name) el.name = el.name.replace(/items-\d+-/, items-${newFormId}-);
+            if (el.id) el.id = el.id.replace(/items-\d+-/, items-${newFormId}-);
+            if (el.htmlFor) el.htmlFor = el.htmlFor.replace(/items-\d+-/, items-${newFormId}-);
+            if (el.tagName === 'INPUT' && el.type !== 'checkbox') el.value = '';
+            if (el.type === 'checkbox') el.checked = false;
+        });
+
+        newForm.style.opacity = '0';
+        newForm.style.transform = 'translateY(20px)';
+        container.appendChild(newForm);
+
+        setTimeout(() => {
+            newForm.style.opacity = '1';
+            newForm.style.transform = 'translateY(0)';
+        }, 10);
+
+        totalForms.value = formCount + 1;
+    });
+});
+</script>
+
+{% endblock %}

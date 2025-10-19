@@ -1,0 +1,188 @@
+{% load static %}
+<head>
+  <link rel="stylesheet" href="{% static 'styles/print-style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .logo-content span {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .under {
+      border-bottom: 1px solid #000;
+      height: 24px;
+    }
+    .small {
+      font-size: 10px;
+    }
+    .center {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-navbar">
+    <div class="logo">
+        <div class="logo-content">
+            <i class="fas fa-file-contract"></i>
+            <span>Система электронных документов</span>
+        </div>
+        <div class="nav-buttons">
+            <a href="{% url 'order_list' %}" class="action-button back-button">
+                <i class="fas fa-arrow-left"></i> Назад к документам
+            </a>
+            <button onclick="window.print()" class="action-button print-button">
+                <i class="fas fa-print"></i> Печать приказа об увольнении
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="frame_print">
+  <div class="block_hl">
+    <p class="header_label">
+      Унифицированная форма № Т-8<br>
+      Утверждена постановлением Госкомстата России от 05.01.2004 №1
+    </p>
+  </div>
+
+  <div class="level1">
+    <div class="home_org">
+      <p>Организация</p>
+      <input id="home_org" type="text" value="{{ order.organization}}" />
+    </div>
+    <div class="codes">
+      <div class="grid">
+        <div class="cell1">Форма</div>
+        <div class="cell2">Коды</div>
+        <div class="cell3">по ОКУД</div>
+        <div class="cell4">0301006</div>
+        <div class="cell5">по ОКПО</div>
+        <div id="codes_cell6" class="cell6"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="title_num">
+    ПРИКАЗ (распоряжение) о прекращении (расторжении) трудового договора с работником (увольнении) №
+    <input id="num_dover" type="text" value="{{ order.pk }}" style="font-size: 16px; font-weight: bold;" />
+  </div>
+
+  <div class="issue_with">
+    <p>Дата составления</p>
+    <div class="data_issue">
+      <input id="issue_with_date" type="text" value="{{ order.date_create|date:"d.m.Y" }}" />
+    </div>
+  </div>
+
+  <div class="issue_for">
+    <p>Прекратить действие трудового договора от «</p>
+    <div class="data_issue">
+      <input id="issue_for_date" type="text" value="{{ order.date_from|date:"d.m.Y" }}" />
+    </div>»
+  </div>
+
+  <div class="issue_for">
+    <p>уволить «</p>
+    <div class="data_issue">
+      <input id="issue_for_date" type="text" value="{{ order.date_to|date:"d.m.Y" }}" />
+    </div>»
+  </div>
+
+
+  <div class="payer_org">
+    <input id="payer_org" type="text" value="{{ order.individual }}"/>
+    <p>(фамилия, имя, отчество)</p>
+  </div>
+
+  <div class="payer_org">
+    <input id="payer_org" type="text" value="{{ order.division }}"/>
+    <p>(структурное подразделение)</p>
+  </div>
+
+  <div class="payer_org">
+    <input id="payer_org" type="text" value="{{ individual.job}}"/>
+    <p>(должность (специальность, профессия), разряд, класс (категория) квалификации)</p>
+  </div>
+
+  <div class="payer_org">
+    <input id="payer_org" type="text" value="{{ order.reasons }}"/>
+    <p>(основание прекращения (расторжения) трудового договора (увольнения))</p>
+  </div>
+
+  <div class="individuals_person">
+    <p class="position">Основание (документ, номер, дата):</p>
+    <div class="fio_input">
+      <input id="fio" type="text" value="{{ order.doc_reasons }}" />
+      <p>(заявление работника, служебная записка, медицинское заключение)</p>
+    </div>
+    <div class="fio_input">
+      <input id="fio" type="text" />
+    </div>
+  </div>
+
+
+
+<div class="individuals_person">
+     <p class="position">Руководитель организации</p>
+    <div class="signature-line-three">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+    </div>
+    <div class="signature-labels-three">
+        <span>(должность)</span>
+        <span>(личная подпись)</span>
+        <span>(расшифровка подписи)</span>
+    </div>
+</div>
+
+
+
+  
+</div>
+
+<style>
+  #frame_print_table input[type="text"] {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 5px;
+  }
+
+
+.position {
+    font-weight: bold;
+    margin-bottom: 15px; /* увеличенный отступ */
+}
+
+.signature-line-three {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px; /* расстояние между колонками */
+    width: 100%;
+}
+
+.signature-line-three .line {
+    flex: 1;
+    border-bottom: 1px solid #000;
+    text-align: center;
+    padding-bottom: 2px;
+}
+
+.signature-labels-three {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    font-size: 10px;
+    text-align: center;
+    margin-top: 2px;
+}
+
+.signature-labels-three span {
+    flex: 1;
+}
+</style>
+
+</body>
+</html>
